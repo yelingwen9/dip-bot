@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+data/
+outputs/
+*.log
+.env
+nul
+fix_logo.py
+backup_*/
+watchdog.bat
+watchdog.sh

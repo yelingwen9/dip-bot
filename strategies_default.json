@@ -1,0 +1,31 @@
+{
+  "strategies": {
+    "保守": {
+      "sl_pct": -20.0,
+      "tp1_pct": 40.0,
+      "tp2_pct": 60.0,
+      "tp3_pct": 100.0,
+      "tp1_ratio": 0.3,
+      "tp2_ratio": 0.3,
+      "tp3_ratio": 0.4
+    },
+    "激进": {
+      "sl_pct": -40.0,
+      "tp1_pct": 100.0,
+      "tp2_pct": 200.0,
+      "tp3_pct": 400.0,
+      "tp1_ratio": 0.3,
+      "tp2_ratio": 0.3,
+      "tp3_ratio": 0.4
+    },
+    "中立": {
+      "sl_pct": -30.0,
+      "tp1_pct": 50.0,
+      "tp2_pct": 90.0,
+      "tp3_pct": 180.0,
+      "tp1_ratio": 0.3,
+      "tp2_ratio": 0.3,
+      "tp3_ratio": 0.4
+    }
+  }
+}
