@@ -1015,6 +1015,7 @@ async def get_classic_ip():
         if addr in blocked:
             continue
         # 更新数据（价格等从最新signals取）
+        found_in_signals = False
         for sig in signals:
             if sig.get("address") == addr:
                 s["market_cap"] = sig.get("market_cap", 0)
@@ -1024,7 +1025,21 @@ async def get_classic_ip():
                 s["price_change_6h"] = sig.get("price_change_6h", 0)
                 s["price_change_24h"] = sig.get("price_change_24h", 0)
                 s["ath_drop_pct"] = sig.get("ath_drop_pct", 0)
+                found_in_signals = True
                 break
+        # 如果不在当前signals里，单独查询最新数据
+        if not found_in_signals:
+            try:
+                tok = get_token_info(addr, s.get("chain", "sol"))
+                if tok:
+                    s["market_cap"] = float(tok.get("market_cap", 0) or 0)
+                    s["price"] = float(tok.get("price", 0) or tok.get("_price_raw", 0) or 0)
+                    s["volume_1h"] = float(tok.get("volume_1h", 0) or 0)
+                    s["change_1h"] = float(tok.get("change_1h", 0) or 0)
+                    s["price_change_6h"] = float(tok.get("price_change_6h", 0) or 0)
+                    s["price_change_24h"] = float(tok.get("price_change_24h", 0) or 0)
+            except:
+                pass
         # 更新age_days
         created = s.get("open_timestamp") or s.get("creation_timestamp", 0)
         if isinstance(created, str):

@@ -1112,7 +1112,7 @@ function renderPortfolio(arr){
   var h="";
   function badge(pct,ratio,trig,isSl){
     if(trig)return'<span style="color:'+(isSl?'var(--red)':'var(--green)')+';font-weight:bold">'+(isSl?'\u{1f534}':'\u2705')+'</span>';
-    return'<span style="color:var(--text3);font-size:10px">'+(isSl?'':'+')+pct+'%</span>';
+    return'<span style="color:var(--text3);font-size:12px">'+(isSl?'':'+')+pct+'%</span>';
   }
   function n(v,d){d=d||2;return Number(v)||0;}
   for(var g=0;g<keys.length;g++){
@@ -1127,7 +1127,7 @@ function renderPortfolio(arr){
       +"<td style='color:var(--text3);font-size:11px'>"+(g+1)+"</td>"
       +"<td style='vertical-align:middle;text-align:center'>"+(first.logo?'<img src="'+first.logo+'" style="width:40px;height:40px;border-radius:8px">':'')+"</td>"
       +"<td style='max-width:180px'><a href='https://gmgn.ai/"+first.chain+"/token/"+addr+"' target='_blank' class='gmgn-link'><b>"+esc(first.symbol||"?")+"</b></a>"+(multi?" <span style='color:var(--accent);font-size:10px;cursor:pointer' onclick=\"tog('"+rowId+"')\" id='exp_"+rowId+"'>[\u25b6"+lots.length+"\u6279]</span>":"")+"<br><span style='color:var(--text3);font-size:10px'>"+esc(first.name||"").substring(0,20)+"</span></td>"
-      +"<td style='color:var(--text3);font-size:11px'>"+(multi?'':'$'+fmtQty(first.entry_mc))+"</td>"
+      +"<td style='color:var(--text3);font-size:13px'>"+(multi?'':'$'+fmtQty(first.entry_mc))+"</td>"
       +"<td>"+fmtQty(tQty)+"</td>"
       +"<td>"+fmtPrice(aCost)+"</td>"
       +"<td>"+fmtPrice(first.current_price)+"</td>"
@@ -1135,7 +1135,7 @@ function renderPortfolio(arr){
       +"<td class='"+pctC(tPnl)+"'>"+(tPnl>=0?"+":"")+fmt(tPnl)+"</td>"
       +"<td class='"+pctC(gPct)+"'>"+(gPct>0?"+":"")+Math.round(gPct*10)/10+"%</td>"
       +(multi
-        ?"<td colspan='4' style='font-size:10px;color:var(--text3);text-align:center'>\u70b9\u51fb\u6279\u6b21\u5c55\u5f00</td>"
+        ?"<td colspan='4' style='font-size:12px;color:var(--text3);text-align:center'>\u70b9\u51fb\u6279\u6b21\u5c55\u5f00</td>"
         :"<td>"+badge(first.stop_loss_pct||0,100,first.sl_triggered,true)+"</td>"
          +"<td>"+badge(first.tp1_pct||0,Math.round((first.tp1_ratio||0.3)*100),first.tp1_triggered,false)+"</td>"
          +"<td>"+badge(first.tp2_pct||0,Math.round((first.tp2_ratio||0.3)*100),first.tp2_triggered,false)+"</td>"
@@ -1656,7 +1656,7 @@ function setEqRange(range){
   if(btn){btn.style.background="var(--accent)";btn.style.color="#fff";}
   drawEquityChart();
 }
-function fmtMoney(v){if(!v||v==0)return"$0";if(v>=1e6)return"$"+(v/1e6).toFixed(1)+"M";if(v>=1e3)return"$"+(v/1e3).toFixed(0)+"K";return"$"+v.toFixed(0);}
+function fmtMoney(v){if(!v||v==0)return"$0";if(v>=1e6)return"$"+(v/1e6).toFixed(2)+"M";if(v>=1e3)return"$"+(v/1e3).toFixed(0)+"K";return"$"+v.toFixed(0);}
 function fmtCh(v){if(v=="-"||v===undefined||v===null)return"-";var n=parseFloat(v);if(isNaN(n))return"-";var c=n>0?"var(--green)":"var(--red)";return"<span style='color:"+c+"'>"+(n>0?"+":"")+n.toFixed(1)+"%</span>";}
 function loadClassicIp(){
   var tbody=id("classicIpBody");

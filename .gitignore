@@ -9,3 +9,4 @@ fix_logo.py
 backup_*/
 watchdog.bat
 watchdog.sh
+.hermes-tmp/
