@@ -479,7 +479,7 @@ function renderSignals(arr){
       +"<td style='color:var(--text3);font-size:10px'>"+(function(){if(!s.creation_timestamp)return"-";var sec=Date.now()/1000-s.creation_timestamp;var hours=Math.floor(sec/3600);return hours<1?"<1h":hours<24?hours+"h":Math.floor(hours/24)+"d";})()+"</td>"
       +"<td>"+fmt(vol1h)+"</td>"
       +"<td><span class='signal-score "+cl+"'>"+sc+"</span><div class='score-bar' style='width:"+Math.min(sc,100)+"%;background:"+(sc>=60?"var(--green)":sc>=40?"var(--yellow)":"var(--red)")+"'></div></td>"
-      +"<td><button class='btn-action btn-buy' onclick='openBuy(\""+s.address+"\",\""+s.chain+"\",\""+esc(s.symbol||"?")+"\")'>买入</button>"
+      +"<td><button class='btn-action btn-buy' onclick='openBuy(\""+s.address+"\",\""+s.chain+"\",\""+esc(s.symbol||"?")+"\",\""+esc(s.logo||"")+"\",\""+esc(s.name||"")+"\")'>买入</button>"
       +"<button onclick='queryNarrative(\""+s.address+"\",\""+s.chain+"\")' style='background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;border:none;border-radius:4px;padding:2px 5px;font-size:9px;cursor:pointer;margin:0 2px'>叙事</button>"
       +"<span onclick='toggleWatchlist(\""+s.address+"\",\""+s.chain+"\",\""+esc(s.symbol||"?")+"\")' style='cursor:pointer;font-size:18px;margin-left:6px;color:"+(watchlistSet[s.address]?"#d29922":"var(--text3)")+"' title='"+(watchlistSet[s.address]?"移除自选":"加入自选")+"'>"+(watchlistSet[s.address]?"\u2b50":"\u2606")+"</span>"
       +"<span onclick='toggleBlock(\""+s.address+"\",\""+esc(s.symbol||"?")+"\")' style='cursor:pointer;font-size:16px;margin-left:4px;color:var(--text3)' title='屏蔽此代币'>\ud83d\udeab</span></td></tr>";
@@ -594,7 +594,7 @@ function renderManualToken(t){
     +"<span style='color:var(--text3);font-size:11px'>Liq: "+fmt(liq)+"</span>"
     +"<span style='color:var(--text3);font-size:11px'>持币: "+holders+"</span>"
     +"<a href='"+link+"' target='_blank' style='color:var(--accent);font-size:11px'>🌐 GMGN</a>"
-    +"<td><button class='btn-action btn-buy' onclick='openBuy(\""+s.address+"\",\""+s.chain+"\",\""+esc(s.symbol||"?")+"\")'>买入</button>"
+    +"<td><button class='btn-action btn-buy' onclick='openBuy(\""+s.address+"\",\""+s.chain+"\",\""+esc(s.symbol||"?")+"\",\""+esc(s.logo||"")+"\",\""+esc(s.name||"")+"\")'>买入</button>"
     +"<span onclick='toggleWatchlist(\""+s.address+"\",\""+s.chain+"\",\""+esc(s.symbol||"?")+"\")' style='cursor:pointer;font-size:18px;margin-left:6px;color:"+(watchlistSet[s.address]?"#d29922":"var(--text3)")+"' title='"+(watchlistSet[s.address]?"移除自选":"加入自选")+"'>"+(watchlistSet[s.address]?"\u2b50":"\u2606")+"</span>"
     +"<span onclick='toggleBlock(\""+s.address+"\",\""+esc(s.symbol||"?")+"\")' style='cursor:pointer;font-size:16px;margin-left:4px;color:var(--text3)' title='屏蔽此代币'>\ud83d\udeab</span></td></tr>";
     +"</div>";
@@ -689,7 +689,7 @@ function renderWatchlist(arr){
       +"<td style='color:var(--text3);font-size:10px'>"+(function(){if(!s.creation_timestamp)return"-";var sec=Date.now()/1000-s.creation_timestamp;var hours=Math.floor(sec/3600);return hours<1?"<1h":hours<24?hours+"h":Math.floor(hours/24)+"d";})()+"</td>"
       +"<td>"+fmt(vol1h)+"</td>"
       +"<td><span class='signal-score "+cl+"'>"+sc+"</span><div class='score-bar' style='width:"+Math.min(sc,100)+"%;background:"+(sc>=60?"var(--green)":sc>=40?"var(--yellow)":"var(--red)")+"'></div></td>"
-      +"<td style='white-space:nowrap'><button class='btn-action btn-buy' onclick='openBuy(\""+s.address+"\",\""+s.chain+"\",\""+esc(s.symbol||"?")+"\")' style='margin-right:2px'>买入</button>"
+      +"<td style='white-space:nowrap'><button class='btn-action btn-buy' onclick='openBuy(\""+s.address+"\",\""+s.chain+"\",\""+esc(s.symbol||"?")+"\",\""+esc(s.logo||"")+"\",\""+esc(s.name||"")+"\")' style='margin-right:2px'>买入</button>"
       +"<button onclick='queryNarrative(\""+s.address+"\",\""+s.chain+"\")' style='background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;border:none;border-radius:4px;padding:2px 5px;font-size:9px;cursor:pointer;margin-right:2px'>叙事</button>"
       +"<span onclick='toggleWatchlist(\""+s.address+"\",\""+s.chain+"\",\""+esc(s.symbol||"?")+"\")' style='cursor:pointer;font-size:18px;margin-left:2px;color:#d29922' title='移除自选'>\u2b50</span>"
       +"<span onclick='toggleBlock(\""+s.address+"\",\""+esc(s.symbol||"?")+"\")' style='cursor:pointer;font-size:16px;margin-left:2px;color:var(--text3)' title='屏蔽此代币'>\ud83d\udeab</span></td></tr>";
@@ -1723,7 +1723,7 @@ function loadClassicIp(){
         "<td>$"+vol1hStr+"</td>"+
         "<td style='"+supStyle+"'>"+supDisplay+supEdit+"</td>"+
         "<td>"+age+"天</td>"+
-        "<td><button class='btn-action btn-buy' onclick='openBuy(\""+s.address+"\",\"sol\",\""+esc(s.symbol||"?")+"\")'>买入</button>"+
+        "<td><button class='btn-action btn-buy' onclick='openBuy(\""+s.address+"\",\"sol\",\""+esc(s.symbol||"?")+"\",\""+esc(s.logo||"")+"\",\""+esc(s.name||"")+"\")'>买入</button>"+
         "<button onclick='queryNarrative(\""+s.address+"\",\"sol\")' style='background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;border:none;border-radius:4px;padding:2px 5px;font-size:9px;cursor:pointer;margin:0 2px'>叙事</button>"+
         "<span onclick='toggleWatchlist(\""+s.address+"\",\"sol\",\""+esc(s.symbol||"?")+"\")' style='cursor:pointer;font-size:18px;margin-left:6px;color:"+(watchlistSet[s.address]?"#d29922":"var(--text3)")+"' title='"+(watchlistSet[s.address]?"移除自选":"加入自选")+"'>"+(watchlistSet[s.address]?"⭐":"☆")+"</span>"+
         "<span onclick='toggleBlock(\""+s.address+"\",\""+esc(s.symbol||"?")+"\")' style='cursor:pointer;font-size:16px;margin-left:4px;color:var(--text3)' title='屏蔽此代币'>🚫</span></td>"+
